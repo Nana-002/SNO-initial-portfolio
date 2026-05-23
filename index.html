@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saheed Nana Onize — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #0a0a0f;
+    --surface:   #111118;
+    --card:      #16161f;
+    --border:    #1e1e2e;
+    --accent1:   #7c3aed;
+    --accent2:   #a855f7;
+    --accent3:   #c084fc;
+    --glow:      rgba(124,58,237,0.35);
+    --text:      #f1f0ff;
+    --muted:     #8882a8;
+    --tag-bg:    #1e1430;
+    --tag-txt:   #c084fc;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+
+  /* ── HEADER / NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 1.1rem 6vw;
+    background: rgba(10,10,15,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family:'Syne',sans-serif;
+    font-weight:800; font-size:1.15rem;
+    letter-spacing:-.02em;
+    background: linear-gradient(135deg,var(--accent2),var(--accent3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a {
+    font-size:.875rem; font-weight:500;
+    color:var(--muted); text-decoration:none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color:var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding: 10rem 6vw 6rem;
+    position:relative;
+  }
+  .hero-orb {
+    position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none;
+  }
+  .orb1 { width:520px; height:520px; top:-120px; right:-100px;
+          background:radial-gradient(circle,rgba(124,58,237,.25),transparent 70%); }
+  .orb2 { width:380px; height:380px; bottom:80px; left:-80px;
+          background:radial-gradient(circle,rgba(168,85,247,.18),transparent 70%); }
+
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--tag-bg); color:var(--tag-txt);
+    font-size:.78rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+    padding:.35rem .85rem; border-radius:99px;
+    border:1px solid rgba(192,132,252,.2);
+    margin-bottom:1.6rem;
+    width:fit-content;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-tag span { width:6px; height:6px; border-radius:50%; background:var(--accent2); display:block; }
+
+  h1 {
+    font-family:'Syne',sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight:800; line-height:1.05; letter-spacing:-.03em;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 .highlight {
+    background: linear-gradient(135deg,var(--accent1),var(--accent3) 60%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub {
+    margin-top:1.4rem;
+    font-size:clamp(1rem,2vw,1.2rem); font-weight:300;
+    color:var(--muted); max-width:560px; line-height:1.7;
+animation: fadeUp .7s .2s ease both;
+  }
+  .hero-cta {
+    display:flex; gap:1rem; flex-wrap:wrap;
+    margin-top:2.4rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn {
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.75rem 1.6rem; border-radius:8px;
+    font-size:.9rem; font-weight:500; cursor:pointer;
+    text-decoration:none; transition: all .25s;
+    font-family:'DM Sans',sans-serif;
+  }
+  .btn-primary {
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    color:#fff; border:none;
+    box-shadow: 0 4px 24px var(--glow);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px var(--glow); }
+  .btn-outline {
+    background:transparent; color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-outline:hover { border-color:var(--accent2); color:var(--accent2); transform:translateY(-2px); }
+
+  .hero-info {
+    display:flex; gap:2rem; flex-wrap:wrap;
+    margin-top:3.5rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .info-pill {
+    display:flex; align-items:center; gap:.5rem;
+    font-size:.85rem; color:var(--muted);
+  }
+  .info-pill svg { color:var(--accent2); flex-shrink:0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6vw; position:relative; }
+  section + section { border-top:1px solid var(--border); }
+
+  .section-label {
+    font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent2); margin-bottom:.75rem;
+  }
+  .section-title {
+    font-family:'Syne',sans-serif;
+    font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800; line-height:1.1;
+    letter-spacing:-.02em; margin-bottom:1rem;
+  }
+  .section-desc { color:var(--muted); max-width:520px; line-height:1.7; margin-bottom:3rem; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+  }
+  .about-text p { color:var(--muted); line-height:1.8; margin-bottom:1rem; }
+  .stats-row { display:flex; gap:2.5rem; margin-top:2rem; flex-wrap:wrap; }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800;
+    background:linear-gradient(135deg,var(--accent1),var(--accent3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .stat-label { font-size:.78rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:.2rem; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap:1.25rem;
+  }
+  .skill-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.6rem 1.5rem;
+    transition: border-color .25s, transform .25s;
+    position:relative; overflow:hidden;
+  }
+  .skill-card::before {
+    content:''; position:absolute; inset:0; opacity:0;
+    background:radial-gradient(circle at 30% 20%, rgba(124,58,237,.12), transparent 60%);
+    transition: opacity .3s;
+  }
+  .skill-card:hover { border-color:var(--accent1); transform:translateY(-3px); }
+  .skill-card:hover::before { opacity:1; }
+  .skill-icon {
+    width:40px; height:40px; border-radius:10px;
+    background:var(--tag-bg); display:flex; align-items:center; justify-content:center;
+    margin-bottom:1rem; font-size:1.3rem;
+  }
+  .skill-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:.5rem; }
+  .skill-list { font-size:.82rem; color:var(--muted); line-height:1.8; }
+  .skill-bar-wrap { margin-top:1rem; background:var(--border); border-radius:99px; height:3px; overflow:hidden; }
+  .skill-bar { height:3px; border-radius:99px; background:linear-gradient(90deg,var(--accent1),var(--accent3)); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.5rem;
+}
+  .project-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    overflow:hidden; transition: border-color .25s, transform .25s;
+  }
+  .project-card:hover { border-color:var(--accent1); transform:translateY(-4px); }
+  .project-thumb {
+    height:160px;
+    background:linear-gradient(135deg,#1a0e2e,#0f0f1a);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.5rem; position:relative; overflow:hidden;
+  }
+  .project-thumb::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(168,85,247,.08));
+  }
+  .project-body { padding:1.5rem; }
+  .project-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem; }
+  .tag {
+    font-size:.7rem; font-weight:500; letter-spacing:.05em;
+    background:var(--tag-bg); color:var(--tag-txt);
+    padding:.25rem .65rem; border-radius:99px;
+  }
+  .project-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:.5rem; }
+  .project-desc { font-size:.85rem; color:var(--muted); line-height:1.7; }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+  }
+  .contact-info { display:flex; flex-direction:column; gap:1.5rem; }
+  .contact-item {
+    display:flex; align-items:center; gap:1rem;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:1.2rem 1.4rem;
+    transition: border-color .25s;
+  }
+  .contact-item:hover { border-color:var(--accent1); }
+  .contact-icon {
+    width:42px; height:42px; border-radius:10px;
+    background:var(--tag-bg); display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:1.2rem;
+  }
+  .contact-label { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin-bottom:.2rem; }
+  .contact-value { font-weight:500; font-size:.95rem; }
+
+  .contact-form { display:flex; flex-direction:column; gap:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:.4rem; }
+  .form-group label { font-size:.8rem; color:var(--muted); }
+  .form-group input,
+  .form-group textarea {
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    padding:.75rem 1rem; color:var(--text);
+    font-family:'DM Sans',sans-serif; font-size:.9rem;
+    outline:none; transition:border-color .2s;
+    resize:none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color:var(--accent1); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color:var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding:2rem 6vw;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+  }
+  footer p { font-size:.82rem; color:var(--muted); }
+  .footer-name {
+    font-family:'Syne',sans-serif; font-weight:700;
+    background:linear-gradient(135deg,var(--accent1),var(--accent3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+
+  /* ── DIVIDER LINE ── */
+  .line-deco {
+    width:48px; height:3px; border-radius:99px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent3));
+    margin-bottom:2rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .fade-in {
+    opacity:0; transform:translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .about-grid, .contact-wrap { grid-template-columns:1fr; gap:2rem; }
+    nav .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SNO.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-tag"><span></span>Available for Work</div>
+
+  <h1>
+    Hi, I'm<br/>
+    <span class="highlight">Saheed Nana<br/>Onize</span>
+  </h1>
+  <p class="hero-sub">
+    A creative developer & designer building beautiful digital experiences that blend form and function — based in Lagos, Nigeria.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      View My Work
+    </a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+
+  <div class="hero-info">
+    <div class="info-pill">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Lagos State, Nigeria
+    </div>
+    <div class="info-pill">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.81 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 18.21v3z"/></svg>
+      +234 810 971 9036
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label fade-in">Who I Am</div>
+  <div class="line-deco fade-in"></div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <h2 class="section-title">Passionate About Crafting Digital Solutions</h2>
+      <p>I'm Saheed Nana Onize, a results-driven professional with a passion for technology, design, and impactful problem-solving. Based in Lagos State, Nigeria, I bring creativity and precision to every project I take on.</p>
+      <p>I thrive at the intersection of design and development — turning ideas into seamless, user-focused digital experiences. Whether it's a web application, a brand identity, or a data-driven solution, I'm committed to quality and innovation.</p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Exp.</div></div>
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Projects</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Commitment</div></div>
+      </div>
+    </div>
+    <div class="fade-in" style="display:flex;flex-direction:column;gap:1rem;margin-top:.5rem;">
+      <div class="skill-card" style="border-color:rgba(124,58,237,.3)">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Problem Solver</div>
+        <div class="skill-list">I approach every challenge analytically, breaking down complex problems into actionable, elegant solutions.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">Fast Learner</div>
+        <div class="skill-list">I quickly adapt to new technologies, tools, and frameworks — staying ahead in a rapidly evolving industry.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Team Player</div>
+        <div class="skill-list">Collaborative by nature, I communicate clearly and work well with cross-functional teams to deliver results.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label fade-in">What I Do</div>
+  <div class="line-deco fade-in"></div>
+  <h2 class="section-title fade-in">Skills & Expertise</h2>
+  <p class="section-desc fade-in">A curated set of skills I've honed through real-world projects and continuous learning.</p>
+<div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Web Development</div>
+      <div class="skill-list">HTML · CSS · JavaScript · React · Node.js</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-list">Figma · Wireframing · Prototyping · Design Systems</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Mobile Development</div>
+      <div class="skill-list">React Native · Cross-platform Apps · UI Components</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Data & Analytics</div>
+      <div class="skill-list">Python · Excel · Data Visualization · Reporting</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Backend & APIs</div>
+      <div class="skill-list">REST APIs · Node.js · Express · Databases</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-name">Project Management</div>
+      <div class="skill-list">Agile · Scrum · Trello · Notion · Team Leadership</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label fade-in">My Work</div>
+  <div class="line-deco fade-in"></div>
+  <h2 class="section-title fade-in">Featured Projects</h2>
+  <p class="section-desc fade-in">A selection of projects that showcase my range and commitment to quality.</p>
+
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-thumb">🛒</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+        <div class="project-name">E-Commerce Platform</div>
+        <div class="project-desc">A full-stack marketplace with product listings, cart functionality, secure payments, and admin dashboard.</div>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-thumb">📋</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">React Native</span><span class="tag">Firebase</span></div>
+        <div class="project-name">Task Manager App</div>
+        <div class="project-desc">A mobile productivity app with real-time sync, team collaboration, notifications, and analytics.</div>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-thumb">📈</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">Data Viz</span></div>
+        <div class="project-name">Business Analytics Dashboard</div>
+        <div class="project-desc">An interactive dashboard for visualizing KPIs, revenue trends, and operational metrics in real time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label fade-in">Reach Out</div>
+  <div class="line-deco fade-in"></div>
+  <h2 class="section-title fade-in">Let's Work Together</h2>
+  <p class="section-desc fade-in">Have a project in mind or just want to connect? I'd love to hear from you.</p>
+<div class="contact-wrap">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+234 810 971 9036</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Lagos State, Nigeria</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Availability</div>
+          <div class="contact-value">Open to Remote & On-site</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:fit-content;border:none;cursor:pointer;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        Send Message
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span class="footer-name">Saheed Nana Onize</span>. All rights reserved.</p>
+  <p style="font-size:.82rem;color:var(--muted)">Lagos State, Nigeria · +234 810 971 9036</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
